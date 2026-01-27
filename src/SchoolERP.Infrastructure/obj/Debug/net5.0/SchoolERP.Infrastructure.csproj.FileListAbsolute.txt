@@ -1,0 +1,15 @@
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Infrastructure.deps.json
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Infrastructure.dll
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\ref\SchoolERP.Infrastructure.dll
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Infrastructure.pdb
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Core.dll
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Core.pdb
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.csproj.AssemblyReference.cache
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.AssemblyInfoInputs.cache
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.AssemblyInfo.cs
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.csproj.CoreCompileInputs.cache
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.csproj.CopyComplete
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.dll
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\ref\SchoolERP.Infrastructure.dll
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\obj\Debug\net5.0\SchoolERP.Infrastructure.pdb

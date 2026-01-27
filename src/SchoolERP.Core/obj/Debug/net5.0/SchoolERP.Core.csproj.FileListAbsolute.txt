@@ -1,0 +1,12 @@
+d:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.deps.json
+d:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.dll
+d:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\ref\SchoolERP.Core.dll
+d:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.pdb
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.GeneratedMSBuildEditorConfig.editorconfig
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.AssemblyInfoInputs.cache
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.AssemblyInfo.cs
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.csproj.CoreCompileInputs.cache
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.dll
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\ref\SchoolERP.Core.dll
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.pdb
+d:\ERP SOFTWARE\src\SchoolERP.Core\obj\Debug\net5.0\SchoolERP.Core.csproj.AssemblyReference.cache

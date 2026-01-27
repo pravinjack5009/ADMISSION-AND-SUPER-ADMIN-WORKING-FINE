@@ -1,0 +1,22 @@
+Microsoft (R) Build Engine version 16.11.3+5d7fe36cf for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SchoolERP.Core -> D:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.dll
+  SchoolERP.Infrastructure -> D:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Infrastructure.dll
+D:\ERP SOFTWARE\src\SchoolERP.API\Startup.cs(13,7): warning CS0105: The using directive for 'Microsoft.Extensions.Logging' appeared previously in this namespace [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SchoolAdminController.cs(41,79): error CS1061: 'StudentLogin' does not contain a definition for 'SchoolId' and no accessible extension method 'SchoolId' accepting a first argument of type 'StudentLogin' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SchoolAdminController.cs(44,78): error CS1061: 'EmployeeLogin' does not contain a definition for 'SchoolId' and no accessible extension method 'SchoolId' accepting a first argument of type 'EmployeeLogin' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SchoolAdminController.cs(48,17): warning CS0219: The variable 'totalRevenue' is assigned but its value is never used [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+
+Build FAILED.
+
+D:\ERP SOFTWARE\src\SchoolERP.API\Startup.cs(13,7): warning CS0105: The using directive for 'Microsoft.Extensions.Logging' appeared previously in this namespace [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SchoolAdminController.cs(48,17): warning CS0219: The variable 'totalRevenue' is assigned but its value is never used [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SchoolAdminController.cs(41,79): error CS1061: 'StudentLogin' does not contain a definition for 'SchoolId' and no accessible extension method 'SchoolId' accepting a first argument of type 'StudentLogin' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SchoolAdminController.cs(44,78): error CS1061: 'EmployeeLogin' does not contain a definition for 'SchoolId' and no accessible extension method 'SchoolId' accepting a first argument of type 'EmployeeLogin' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+    2 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:02.36
