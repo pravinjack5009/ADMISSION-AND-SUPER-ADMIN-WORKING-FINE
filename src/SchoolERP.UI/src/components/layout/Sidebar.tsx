@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
-import { LayoutDashboard, School, Users, Settings, LogOut, Shield, GraduationCap, BookOpen, PieChart, UserPlus, FileCheck, Calendar, ChevronDown, ChevronRight, FileText } from 'lucide-react';
+import { LayoutDashboard, School, Users, Settings, LogOut, Shield, GraduationCap, BookOpen, PieChart, UserPlus, FileCheck, Calendar, ChevronDown, ChevronRight, FileText, Briefcase } from 'lucide-react';
 import clsx from 'clsx';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -17,24 +17,56 @@ export default function Sidebar({ userRole, schoolName, enabledModules = [] }: {
 
         // School Admin Items
         { name: 'Dashboard', icon: LayoutDashboard, href: '/school-admin/dashboard', roles: ['Admin', 'SchoolAdmin'] },
+
+        // Admission Module
         {
-            name: 'Admissions',
+            name: 'Admission',
             icon: UserPlus,
-            href: '#', // Header only
+            href: '#',
             roles: ['Admin', 'SchoolAdmin'],
-            module: 'Admissions',
+            // module: 'Admission',
             subItems: [
-                { name: 'Admission List', href: '/school-admin/admissions', icon: Users },
-                { name: 'Certificates', href: '/school-admin/admissions/certificates', icon: FileText },
-                { name: 'Documents', href: '/school-admin/admissions/documents', icon: FileText },
-                { name: 'Admission Reports', href: '/school-admin/reports', icon: PieChart }
+                { name: 'New Admission', href: '/school-admin/admission/new', icon: UserPlus },
+                { name: 'Student Search', href: '/school-admin/search', icon: Users },
+                { name: 'Section Allotment', href: '/school-admin/admission/section-allotment', icon: Users },
+                // Configuration Links (Deep linking to tabs)
+                { name: 'Academic Years', href: '/school-admin/masters?tab=academic', icon: Calendar },
+                { name: 'Classes & Sections', href: '/school-admin/masters?tab=classes', icon: BookOpen },
+                { name: 'Common Masters', href: '/school-admin/masters?tab=common', icon: Settings },
+                { name: 'Dependent Mapping', href: '/school-admin/masters?tab=dependent', icon: FileCheck },
+                { name: 'Working Days', href: '/school-admin/masters?tab=working-days', icon: Calendar },
             ]
         },
-        { name: 'Students', icon: GraduationCap, href: '/school-admin/students', roles: ['Admin', 'SchoolAdmin'], module: 'Student Information' },
-        { name: 'Staff', icon: Users, href: '/school-admin/staff', roles: ['Admin', 'SchoolAdmin'], module: 'Human Resource' },
-        { name: 'Academic Years', icon: Calendar, href: '/school-admin/academics/years', roles: ['Admin', 'SchoolAdmin'], module: 'Academics' },
-        { name: 'Classes & Sections', icon: BookOpen, href: '/school-admin/academics/classes', roles: ['Admin', 'SchoolAdmin'], module: 'Academics' },
-        { name: 'Exams', icon: FileCheck, href: '/school-admin/exams', roles: ['Admin', 'SchoolAdmin'], module: 'Exam' },
+
+        {
+            name: 'Students',
+            icon: GraduationCap,
+            href: '#',
+            roles: ['Admin', 'SchoolAdmin'],
+            module: 'Student Information',
+            subItems: [
+                { name: 'Student List', href: '/school-admin/students', icon: Users },
+                { name: 'Student Access', href: '/school-admin/students/access', icon: Shield },
+                { name: 'TC Management', href: '/school-admin/students/tc', icon: FileText },
+            ]
+        },
+
+        // Academics Module
+        {
+            name: 'Academics',
+            icon: BookOpen,
+            href: '#',
+            roles: ['Admin', 'SchoolAdmin'],
+            subItems: [
+                { name: 'Subjects', href: '/school-admin/academics/configuration?tab=subjects', icon: BookOpen },
+                { name: 'Staff Directory', href: '/school-admin/academics/configuration?tab=staff', icon: Users },
+                { name: 'Class Teachers', href: '/school-admin/academics/configuration?tab=class-teacher', icon: GraduationCap },
+                { name: 'Subject Teachers', href: '/school-admin/academics/configuration?tab=subject-teacher', icon: Briefcase },
+            ]
+        },
+
+        { name: 'Staff', icon: Users, href: '/school-admin/staff', roles: ['Admin', 'SchoolAdmin'], module: 'Human Resource' }, // Keep existing Staff if any, or maybe deprecate? Let's keep for now.
+
         { name: 'Finance', icon: PieChart, href: '/school-admin/finance', roles: ['Admin', 'SchoolAdmin'], module: 'Finance' },
 
         // Shared

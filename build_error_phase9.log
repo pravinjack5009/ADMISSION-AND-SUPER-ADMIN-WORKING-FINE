@@ -1,0 +1,15 @@
+Microsoft (R) Build Engine version 16.11.3+5d7fe36cf for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SchoolERP.Core -> d:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.dll
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\Data\SchoolDbContext.cs(54,36): error CS0102: The type 'SchoolDbContext' already contains a definition for 'StudentLogins' [d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\SchoolERP.Infrastructure.csproj]
+
+Build FAILED.
+
+d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\Data\SchoolDbContext.cs(54,36): error CS0102: The type 'SchoolDbContext' already contains a definition for 'StudentLogins' [d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\SchoolERP.Infrastructure.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.70

@@ -77,11 +77,11 @@ export default function SchoolList() {
             // Merge with default list to show all options
             // Keys must match Sidebar 'module' props
             const availableModules = [
-                "Admissions",
+                // "Admissions",
                 "Student Information",
                 "Human Resource",
                 "Academics",
-                "Exam",
+                // "Exam",
                 "Finance",
                 "Transport",
                 "Hostel",

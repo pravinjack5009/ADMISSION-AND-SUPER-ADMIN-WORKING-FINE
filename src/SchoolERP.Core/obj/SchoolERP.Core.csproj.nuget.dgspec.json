@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj": {}
+    "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj": {}
   },
   "projects": {
-    "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj": {
+    "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj",
+        "projectUniqueName": "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj",
         "projectName": "SchoolERP.Core",
-        "projectPath": "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj",
+        "projectPath": "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj",
         "packagesPath": "C:\\Users\\prave\\.nuget\\packages\\",
-        "outputPath": "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\obj\\",
+        "outputPath": "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\prave\\AppData\\Roaming\\NuGet\\NuGet.Config",

@@ -35,10 +35,10 @@ namespace SchoolERP.API.Controllers
         public async Task<IActionResult> GenerateCertificate([FromBody] GenerateCertificateRequest request)
         {
             var student = await _context.StudentMasters
-                .Include(s => s.Class)
-                .Include(s => s.Section)
+                //.Include(s => s.Class)
+                //.Include(s => s.Section)
                 .Include(s => s.School)
-                .Include(s => s.Admission) // For TC specific details like reason for leaving if stored
+                //.Include(s => s.Admission) // For TC specific details like reason for leaving if stored
                 .FirstOrDefaultAsync(s => s.StudentId == request.StudentId);
 
             if (student == null) return NotFound("Student not found");
@@ -53,8 +53,8 @@ namespace SchoolERP.API.Controllers
                 StudentName = $"{student.FirstName} {student.LastName}",
                 FatherName = student.FatherName,
                 AdmissionNo = student.AdmissionNo,
-                Class = $"{student.ClassName} - {student.SectionName}",
-                AcademicYear = student.AcademicYear,
+                // Class = $"{student.ClassName} - {student.SectionName}",
+                // AcademicYear = student.AcademicYear,
                 GeneratedBy = User.Identity?.Name,
                 
                 // Specific content placeholders

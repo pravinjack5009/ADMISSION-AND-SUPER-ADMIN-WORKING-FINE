@@ -1,17 +1,18 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SchoolERP.Core.Entities;
 using SchoolERP.Infrastructure.Data;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace SchoolERP.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "SchoolAdmin,Admin")]
+    [Authorize]
     public class StudentController : ControllerBase
     {
         private readonly SchoolDbContext _context;
@@ -23,96 +24,89 @@ namespace SchoolERP.API.Controllers
 
         private Guid GetSchoolId()
         {
-            var schoolIdClaim = User.Claims.FirstOrDefault(c => c.Type == "SchoolId")?.Value;
-            return Guid.TryParse(schoolIdClaim, out var schoolId) ? schoolId : Guid.Empty;
+            var claim = User.FindFirst("SchoolId")?.Value;
+            if (string.IsNullOrEmpty(claim) || !Guid.TryParse(claim, out var schoolId))
+                throw new UnauthorizedAccessException("SchoolId not found in token");
+            return schoolId;
         }
 
-        // GET: api/Student
         [HttpGet]
-        public async Task<IActionResult> GetStudents([FromQuery] Guid? classId, [FromQuery] Guid? sectionId, [FromQuery] string search)
+        [HttpGet("search")] // Support both /api/Student and /api/Student/search
+        public async Task<IActionResult> SearchStudents([FromQuery] string query, [FromQuery] int? academicYearId, [FromQuery] int? classId, [FromQuery] int? sectionId)
         {
             var schoolId = GetSchoolId();
-            if (schoolId == Guid.Empty) return Unauthorized();
+            var dbQuery = _context.StudentMasters.AsQueryable().Where(s => s.SchoolId == schoolId);
 
-            var query = _context.StudentMasters.Where(s => s.SchoolId == schoolId && s.IsActive);
+            // Filter by Academic Year
+            if (academicYearId.HasValue)
+                dbQuery = dbQuery.Where(s => s.AcademicYearId == academicYearId);
 
+            // Filter by Class
             if (classId.HasValue)
-                query = query.Where(s => s.ClassId == classId);
+                dbQuery = dbQuery.Where(s => s.ClassId == classId);
 
+            // Filter by Section
             if (sectionId.HasValue)
-                query = query.Where(s => s.SectionId == sectionId);
+                dbQuery = dbQuery.Where(s => s.SectionId == sectionId);
 
-            if (!string.IsNullOrEmpty(search))
+            // Text Search
+            if (!string.IsNullOrWhiteSpace(query))
             {
-                search = search.ToLower();
-                query = query.Where(s => 
-                    s.FirstName.ToLower().Contains(search) || 
-                    s.LastName.ToLower().Contains(search) || 
-                    s.AdmissionNo.ToLower().Contains(search));
+                query = query.ToLower();
+                dbQuery = dbQuery.Where(s => 
+                            s.FirstName.ToLower().Contains(query) || 
+                            s.LastName.ToLower().Contains(query) || 
+                            s.AdmissionNo.ToLower().Contains(query) ||
+                            s.Mobile.Contains(query));
             }
 
-            var students = await query
-                .OrderBy(s => s.Class.DisplayOrder)
-                .ThenBy(s => s.Section.SectionName)
-                .ThenBy(s => s.FirstName)
+            // If no filters and no query, return empty or limit 20 recent active?
+            if (!academicYearId.HasValue && !classId.HasValue && string.IsNullOrWhiteSpace(query))
+            {
+                 // Return active students only if nothing specified
+                 dbQuery = dbQuery.Where(s => s.IsActive).Take(20);
+            }
+            else
+            {
+                dbQuery = dbQuery.Where(s => s.IsActive);
+            }
+
+            var students = await dbQuery
+                .Select(s => new {
+                    s.StudentId,
+                    s.AdmissionNo,
+                    s.FirstName,
+                    s.LastName,
+                    s.ClassId,
+                    s.Class.ClassName,
+                    s.SectionId,
+                    s.Section.SectionName,
+                    s.RollNo, // Important for Allotment
+                    s.FatherName,
+                    s.Mobile,
+                    s.Gender, // Needed for Roll No Wizard
+                    s.StudentPhotoUrl
+                })
+                .Take(100) // Increase limit for section lists
                 .ToListAsync();
 
             return Ok(students);
         }
 
-        // GET: api/Student/{id}
-        [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetStudent(Guid id)
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetStudentProfile(Guid id) // StudentId is Guid
         {
             var schoolId = GetSchoolId();
             var student = await _context.StudentMasters
+                .Include(s => s.AcademicYearObj)
                 .Include(s => s.Class)
                 .Include(s => s.Section)
-                .Include(s => s.AcademicYearObj)
                 .FirstOrDefaultAsync(s => s.StudentId == id && s.SchoolId == schoolId);
 
-            if (student == null) return NotFound();
+            if (student == null)
+                return NotFound();
 
             return Ok(student);
-        }
-
-        // GET: api/Student/stats
-        [HttpGet("stats")]
-        public async Task<IActionResult> GetStats()
-        {
-            var schoolId = GetSchoolId();
-            var total = await _context.StudentMasters.CountAsync(s => s.SchoolId == schoolId && s.IsActive);
-            var boys = await _context.StudentMasters.CountAsync(s => s.SchoolId == schoolId && s.IsActive && s.Gender == "Male");
-            var girls = await _context.StudentMasters.CountAsync(s => s.SchoolId == schoolId && s.IsActive && s.Gender == "Female");
-
-            var classStats = await _context.StudentMasters
-                .Where(s => s.SchoolId == schoolId && s.IsActive)
-                .GroupBy(s => s.Class.ClassName)
-                .Select(g => new { ClassName = g.Key, Count = g.Count() })
-                .OrderBy(x => x.ClassName) // improved sort needed ideally (numeric), but alphabetic ok for now
-                .ToListAsync();
-
-            return Ok(new
-            {
-                TotalStudents = total,
-                Boys = boys,
-                Girls = girls,
-                ClassWise = classStats
-            });
-        }
-        // PATCH: api/Student/{id}/status
-        [HttpPatch("{id}/status")]
-        public async Task<IActionResult> ToggleStatus(Guid id)
-        {
-            var schoolId = GetSchoolId();
-            var student = await _context.StudentMasters.FirstOrDefaultAsync(s => s.StudentId == id && s.SchoolId == schoolId);
-            
-            if (student == null) return NotFound();
-
-            student.IsActive = !student.IsActive;
-            await _context.SaveChangesAsync();
-
-            return Ok(new { Message = "Student status updated", IsActive = student.IsActive });
         }
     }
 }

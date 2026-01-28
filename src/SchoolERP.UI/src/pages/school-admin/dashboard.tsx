@@ -93,13 +93,7 @@ export default function SchoolAdminDashboard() {
                         color="text-emerald-400 bg-emerald-500"
                         delay={0.3}
                     />
-                    <StatCard
-                        title="Admissions Pending"
-                        value={stats?.pendingAdmissions || 0}
-                        icon={TrendingUp}
-                        color="text-orange-400 bg-orange-500"
-                        delay={0.4}
-                    />
+
                 </div>
 
                 {/* Quick Actions & Recent Activity (Placeholder for Phase 17b) */}
@@ -109,7 +103,7 @@ export default function SchoolAdminDashboard() {
                     <div className="lg:col-span-2 bg-card border border-border rounded-2xl p-6 shadow-sm dark:shadow-none">
                         <h2 className="text-lg font-bold text-foreground mb-4">Quick Actions</h2>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            {['New Admission', 'Add Staff', 'Collect Fees', 'Create Class', 'Send Notification', 'Download Report'].map((action, i) => (
+                            {['Add Staff', 'Collect Fees', 'Create Class', 'Send Notification', 'Download Report'].map((action, i) => (
                                 <button key={i} className="flex flex-col items-center justify-center p-4 rounded-xl bg-background hover:bg-muted border border-border transition-colors gap-2 group">
                                     <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                                         <AlertCircle size={20} />

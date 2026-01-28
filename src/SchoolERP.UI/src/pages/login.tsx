@@ -25,10 +25,12 @@ export default function LoginPage() {
             localStorage.setItem('user', JSON.stringify(response.data));
             const userType = response.data.userType.toString();
             // Role-Based Redirection
-            if (userType === 'SuperAdmin' || userType === '1') {
+            if (userType === 'SuperAdmin' || userType === '0') {
                 router.push('/dashboard');
-            } else if (userType === 'SchoolAdmin' || userType === '2') {
+            } else if (userType === 'SchoolAdmin' || userType === '1') {
                 router.push('/school-admin/dashboard');
+            } else if (userType === 'Student') {
+                router.push('/student/dashboard');
             } else {
                 router.push('/dashboard');
             }
@@ -47,7 +49,7 @@ export default function LoginPage() {
     };
 
     return (
-    
+
         <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4 font-sans selection:bg-primary/30 transition-colors duration-300">
             {/* Deactivated Modal */}
             {showDeactivatedModal && (

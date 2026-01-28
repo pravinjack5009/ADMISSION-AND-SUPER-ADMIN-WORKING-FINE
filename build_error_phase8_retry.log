@@ -1,0 +1,26 @@
+Microsoft (R) Build Engine version 16.11.3+5d7fe36cf for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\FeeConcession.cs(10,24): error CS0102: The type 'FeeConcession' already contains a definition for 'Percentage' [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StaffMaster.cs(20,23): error CS0102: The type 'StaffMaster' already contains a definition for 'Email' [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(10,16): error CS0246: The type or namespace name 'Guid' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(13,16): error CS0246: The type or namespace name 'Guid' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(46,16): error CS0246: The type or namespace name 'DateTime' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(85,16): error CS0246: The type or namespace name 'DateTime' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\SubjectMaster.cs(15,23): error CS0102: The type 'SubjectMaster' already contains a definition for 'SubjectCode' [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+
+Build FAILED.
+
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\FeeConcession.cs(10,24): error CS0102: The type 'FeeConcession' already contains a definition for 'Percentage' [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StaffMaster.cs(20,23): error CS0102: The type 'StaffMaster' already contains a definition for 'Email' [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(10,16): error CS0246: The type or namespace name 'Guid' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(13,16): error CS0246: The type or namespace name 'Guid' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(46,16): error CS0246: The type or namespace name 'DateTime' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(85,16): error CS0246: The type or namespace name 'DateTime' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\SubjectMaster.cs(15,23): error CS0102: The type 'SubjectMaster' already contains a definition for 'SubjectCode' [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+    0 Warning(s)
+    7 Error(s)
+
+Time Elapsed 00:00:04.32

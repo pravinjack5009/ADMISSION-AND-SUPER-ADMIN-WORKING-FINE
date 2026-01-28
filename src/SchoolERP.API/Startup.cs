@@ -37,7 +37,8 @@ namespace SchoolERP.API
         public void ConfigureServices(IServiceCollection services)
         {
 
-            services.AddControllers();
+            services.AddControllers().AddNewtonsoftJson(options =>
+                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore);
 
             services.AddCors(options =>
             {
@@ -73,7 +74,7 @@ namespace SchoolERP.API
             });
 
             services.AddScoped<ITokenService, TokenService>();
-            services.AddScoped<IAdmissionService, AdmissionService>();
+            // services.AddScoped<IAdmissionService, AdmissionService>();
 
             services.AddSwaggerGen(c =>
             {

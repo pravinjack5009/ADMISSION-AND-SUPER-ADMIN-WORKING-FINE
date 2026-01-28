@@ -1,17 +1,18 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SchoolERP.Core.Entities;
 using SchoolERP.Infrastructure.Data;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace SchoolERP.API.Controllers
 {
-    [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "SuperAdmin,SchoolAdmin")]
+    [ApiController]
+    [Authorize]
     public class AcademicController : ControllerBase
     {
         private readonly SchoolDbContext _context;
@@ -23,116 +24,176 @@ namespace SchoolERP.API.Controllers
 
         private Guid GetSchoolId()
         {
-            var schoolIdClaim = User.Claims.FirstOrDefault(c => c.Type == "SchoolId")?.Value;
-            return Guid.TryParse(schoolIdClaim, out var schoolId) ? schoolId : Guid.Empty;
+            var claim = User.FindFirst("SchoolId")?.Value;
+            if (string.IsNullOrEmpty(claim) || !Guid.TryParse(claim, out var schoolId))
+                throw new UnauthorizedAccessException("SchoolId not found in token");
+            return schoolId;
         }
 
-        // --- Academic Years ---
+        // =======================
+        // ACADEMIC YEARS
+        // =======================
 
         [HttpGet("years")]
-        public async Task<IActionResult> GetAcademicYears([FromQuery] bool activeOnly = true)
+        public async Task<IActionResult> GetAcademicYears()
         {
-            var schoolId = GetSchoolId();
-            var query = _context.AcademicYears.Where(y => y.SchoolId == schoolId);
-
-            if (activeOnly)
-                query = query.Where(y => y.IsActive);
-
-            var years = await query.OrderByDescending(y => y.StartDate).ToListAsync();
-            return Ok(years);
+             var schoolId = GetSchoolId();
+             var years = await _context.AcademicYears
+                 .Where(y => y.SchoolId == schoolId)
+                 .OrderByDescending(y => y.StartDate)
+                 .ToListAsync();
+             return Ok(years);
         }
 
-        [HttpPost("year")]
-        public async Task<IActionResult> CreateAcademicYear([FromBody] AcademicYear year)
+        [HttpPost("years")]
+        public async Task<IActionResult> CreateAcademicYear([FromBody] AcademicYear model)
+        {
+            model.SchoolId = GetSchoolId();
+            _context.AcademicYears.Add(model);
+            await _context.SaveChangesAsync();
+            return Ok(model);
+        }
+
+        [HttpPut("years/{id}")]
+        public async Task<IActionResult> UpdateAcademicYear(int id, [FromBody] AcademicYear model)
         {
             var schoolId = GetSchoolId();
-            year.SchoolId = schoolId;
+            var year = await _context.AcademicYears.FirstOrDefaultAsync(y => y.Id == id && y.SchoolId == schoolId);
+            if (year == null) return NotFound();
 
-            // Logic: If this logic is set to Current, unset others
-            if (year.IsCurrent)
-            {
-                var currentYears = await _context.AcademicYears
-                    .Where(y => y.SchoolId == schoolId && y.IsCurrent)
-                    .ToListAsync();
-                
-                foreach (var y in currentYears)
-                {
-                    y.IsCurrent = false;
-                }
-            }
+            year.YearName = model.YearName;
+            year.StartDate = model.StartDate;
+            year.EndDate = model.EndDate;
+            year.IsCurrent = model.IsCurrent;
+            year.IsActive = model.IsActive;
 
-            _context.AcademicYears.Add(year);
             await _context.SaveChangesAsync();
             return Ok(year);
         }
-
-        [HttpPost("year/{id}/set-current")]
-        public async Task<IActionResult> SetCurrentYear(Guid id)
+        
+        [HttpDelete("years/{id}")]
+        public async Task<IActionResult> DeleteAcademicYear(int id)
         {
-            var schoolId = GetSchoolId();
+             var schoolId = GetSchoolId();
+             var year = await _context.AcademicYears.FirstOrDefaultAsync(y => y.Id == id && y.SchoolId == schoolId);
+            if (year == null) return NotFound();
             
-            var year = await _context.AcademicYears.FirstOrDefaultAsync(y => y.AcademicYearId == id && y.SchoolId == schoolId);
-            if (year == null) return NotFound("Year not found");
-
-            // Unset previous
-            var others = await _context.AcademicYears.Where(y => y.SchoolId == schoolId && y.IsCurrent).ToListAsync();
-            foreach (var o in others) o.IsCurrent = false;
-
-            year.IsCurrent = true;
-            await _context.SaveChangesAsync();
-            return Ok(new { Message = "Current Academic Year Updated", Year = year });
+            // Soft delete
+            year.IsActive = false;
+             await _context.SaveChangesAsync();
+            return Ok();
         }
 
-        // --- Class Masters ---
+        // =======================
+        // CLASSES
+        // =======================
 
         [HttpGet("classes")]
-        public async Task<IActionResult> GetClasses([FromQuery] bool activeOnly = true)
+        public async Task<IActionResult> GetClasses()
         {
             var schoolId = GetSchoolId();
-            var query = _context.ClassMasters.Where(c => c.SchoolId == schoolId);
-
-            if (activeOnly)
-                query = query.Where(c => c.IsActive);
-
-            var classes = await query.OrderBy(c => c.DisplayOrder).ToListAsync();
+            var classes = await _context.ClassMasters
+                .Where(c => c.SchoolId == schoolId && c.IsActive)
+                .OrderBy(c => c.Order)
+                .Select(c => new 
+                {
+                    c.Id,
+                    c.ClassName,
+                    c.Order,
+                    c.IsActive,
+                    Sections = c.Sections.Where(s => s.IsActive).Select(s => new {
+                        s.Id,
+                        s.SectionName,
+                        s.IsActive,
+                        s.ClassId
+                    }).ToList()
+                })
+                .ToListAsync();
             return Ok(classes);
         }
 
-        [HttpPost("class")]
-        public async Task<IActionResult> CreateClass([FromBody] ClassMaster classMaster)
+        [HttpPost("classes")]
+        public async Task<IActionResult> CreateClass([FromBody] ClassMaster model)
         {
-            classMaster.SchoolId = GetSchoolId();
-            _context.ClassMasters.Add(classMaster);
-            await _context.SaveChangesAsync();
-            return Ok(classMaster);
-        }
-
-        // --- Section Masters ---
-
-        [HttpGet("sections/{classId}")]
-        public async Task<IActionResult> GetSections(Guid classId, [FromQuery] bool activeOnly = true)
-        {
-            var query = _context.SectionMasters.Where(s => s.ClassId == classId);
-
-            if (activeOnly)
-                query = query.Where(s => s.IsActive);
-
-            var sections = await query.OrderBy(s => s.SectionName).ToListAsync();
-            return Ok(sections);
-        }
-
-        [HttpPost("section")]
-        public async Task<IActionResult> CreateSection([FromBody] SectionMaster section)
-        {
-            // Verify Class belongs to School
-            var schoolId = GetSchoolId();
-            var classExists = await _context.ClassMasters.AnyAsync(c => c.ClassId == section.ClassId && c.SchoolId == schoolId);
+            model.SchoolId = GetSchoolId();
             
-            if (!classExists) return BadRequest("Invalid Class ID");
-
-            _context.SectionMasters.Add(section);
+            _context.ClassMasters.Add(model);
             await _context.SaveChangesAsync();
-            return Ok(section);
+            
+            return Ok(new { 
+                model.Id, 
+                model.ClassName, 
+                model.Order, 
+                model.IsActive, 
+                model.SchoolId 
+            });
+        }
+
+        [HttpPut("classes/{id}")]
+        public async Task<IActionResult> UpdateClass(int id, [FromBody] ClassMaster model)
+        {
+            var schoolId = GetSchoolId();
+            var cls = await _context.ClassMasters.FirstOrDefaultAsync(c => c.Id == id && c.SchoolId == schoolId);
+            if (cls == null) return NotFound();
+
+             cls.ClassName = model.ClassName;
+             cls.Order = model.Order;
+             cls.IsActive = model.IsActive;
+             
+             await _context.SaveChangesAsync();
+             return Ok(cls);
+        }
+        
+        [HttpDelete("classes/{id}")]
+        public async Task<IActionResult> DeleteClass(int id)
+        {
+             var schoolId = GetSchoolId();
+             var cls = await _context.ClassMasters.FirstOrDefaultAsync(c => c.Id == id && c.SchoolId == schoolId);
+            if (cls == null) return NotFound();
+            
+            cls.IsActive = false;
+             await _context.SaveChangesAsync();
+            return Ok();
+        }
+
+        // =======================
+        // SECTIONS
+        // =======================
+
+        [HttpPost("classes/{classId}/sections")]
+        public async Task<IActionResult> AddSection(int classId, [FromBody] SectionMaster model)
+        {
+            // Verify class belongs to school
+            var schoolId = GetSchoolId();
+            var cls = await _context.ClassMasters.FirstOrDefaultAsync(c => c.Id == classId && c.SchoolId == schoolId);
+            if (cls == null) return NotFound("Class not found");
+
+            model.ClassId = classId;
+            _context.SectionMasters.Add(model);
+            await _context.SaveChangesAsync();
+            
+            return Ok(new {
+                model.Id,
+                model.SectionName,
+                model.ClassId,
+                model.IsActive
+            });
+        }
+        
+        [HttpDelete("sections/{id}")]
+        public async Task<IActionResult> DeleteSection(int id)
+        {
+             // Verify section belongs to class belonging to school
+             var schoolId = GetSchoolId();
+             var section = await _context.SectionMasters
+                .Include(s => s.Class)
+                .FirstOrDefaultAsync(s => s.Id == id && s.Class.SchoolId == schoolId);
+
+            if (section == null) return NotFound();
+            
+            section.IsActive = false;
+             await _context.SaveChangesAsync();
+            return Ok();
         }
     }
 }

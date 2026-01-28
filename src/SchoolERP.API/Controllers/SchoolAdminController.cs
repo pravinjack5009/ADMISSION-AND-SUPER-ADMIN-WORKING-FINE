@@ -46,25 +46,23 @@ namespace SchoolERP.API.Controllers
                 var schoolName = school.SchoolName;
 
                 // Safe counts checking for non-null User
+                // Use direct SchoolId for StudentLogin if valid, fallback to User link check
                 var studentCount = await _context.StudentLogins
-                    .Include(s => s.User)
-                    .CountAsync(s => s.User != null && s.User.SchoolId == schoolId);
+                    .CountAsync(s => s.SchoolId == schoolId);
                 
                 var staffCount = await _context.EmployeeLogins
                     .Include(e => e.User)
                     .CountAsync(e => e.User != null && e.User.SchoolId == schoolId);
-                
-                // Mocking some other stats for now until Modules are fully built
-                var totalClasses = await _context.ClassMasters.CountAsync(c => c.SchoolId == schoolId);
-                var pendingAdmissions = await _context.StudentAdmissions.CountAsync(a => a.SchoolId == schoolId && a.Status == Core.Enums.AdmissionStatus.Submitted);
+                // var totalClasses = await _context.ClassMasters.CountAsync(c => c.SchoolId == schoolId);
+                // var pendingAdmissions = await _context.StudentAdmissions.CountAsync(a => a.SchoolId == schoolId && a.Status == Core.Enums.AdmissionStatus.Submitted);
 
                 return Ok(new
                 {
                     SchoolName = schoolName,
                     StudentCount = studentCount,
                     StaffCount = staffCount,
-                    TotalClasses = totalClasses,
-                    PendingAdmissions = pendingAdmissions
+                    // TotalClasses = totalClasses,
+                    // PendingAdmissions = pendingAdmissions
                 });
             }
             catch (UnauthorizedAccessException ex)

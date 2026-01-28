@@ -34,15 +34,15 @@ export default function StudentDetails() {
     };
 
     if (loading) return (
-        <ModuleGuard moduleName="Student Information,Admissions"><Layout><div className="p-8 text-center">Loading...</div></Layout></ModuleGuard>
+        <ModuleGuard moduleName="Student Information"><Layout><div className="p-8 text-center">Loading...</div></Layout></ModuleGuard>
     );
 
     if (!student) return (
-        <ModuleGuard moduleName="Student Information,Admissions"><Layout><div className="p-8 text-center">Student not found</div></Layout></ModuleGuard>
+        <ModuleGuard moduleName="Student Information"><Layout><div className="p-8 text-center">Student not found</div></Layout></ModuleGuard>
     );
 
     return (
-        <ModuleGuard moduleName="Student Information,Admissions">
+        <ModuleGuard moduleName="Student Information">
             <Layout>
                 <div className="max-w-5xl mx-auto space-y-6 pb-12">
                     {/* Header */}

@@ -1,0 +1,18 @@
+{
+    "firstName": "Debug",
+    "lastName": "User",
+    "admissionNo": "DBG002",
+    "classId": 1,
+    "sectionId": 1,
+    "academicYearId": 1,
+    "dateOfBirth": "2015-01-01T00:00:00Z",
+    "gender": "Male",
+    "fatherName": "Father",
+    "motherName": "Mother",
+    "mobile": "1234567890",
+    "email": "debug@test.com",
+    "admissionStatus": 1,
+    "religionId": 1,
+    "casteCategoryId": 1,
+    "casteId": 1
+}

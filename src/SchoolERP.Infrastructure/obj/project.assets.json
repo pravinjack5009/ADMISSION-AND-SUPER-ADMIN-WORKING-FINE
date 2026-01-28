@@ -5872,11 +5872,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "d:\\ERP SOFTWARE\\src\\SchoolERP.Infrastructure\\SchoolERP.Infrastructure.csproj",
+      "projectUniqueName": "D:\\ERP SOFTWARE\\src\\SchoolERP.Infrastructure\\SchoolERP.Infrastructure.csproj",
       "projectName": "SchoolERP.Infrastructure",
-      "projectPath": "d:\\ERP SOFTWARE\\src\\SchoolERP.Infrastructure\\SchoolERP.Infrastructure.csproj",
+      "projectPath": "D:\\ERP SOFTWARE\\src\\SchoolERP.Infrastructure\\SchoolERP.Infrastructure.csproj",
       "packagesPath": "C:\\Users\\prave\\.nuget\\packages\\",
-      "outputPath": "d:\\ERP SOFTWARE\\src\\SchoolERP.Infrastructure\\obj\\",
+      "outputPath": "D:\\ERP SOFTWARE\\src\\SchoolERP.Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\prave\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -5893,8 +5893,8 @@
         "net5.0": {
           "targetAlias": "net5.0",
           "projectReferences": {
-            "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj": {
-              "projectPath": "d:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj"
+            "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj": {
+              "projectPath": "D:\\ERP SOFTWARE\\src\\SchoolERP.Core\\SchoolERP.Core.csproj"
             }
           }
         }

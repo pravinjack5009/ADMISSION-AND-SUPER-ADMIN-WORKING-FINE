@@ -16,13 +16,48 @@ namespace SchoolERP.Infrastructure.Data
         public DbSet<ParentLogin> ParentLogins { get; set; }
         public DbSet<School> Schools { get; set; }
         public DbSet<SchoolModule> SchoolModules { get; set; }
+
+
         public DbSet<AuditLog> AuditLogs { get; set; }
-        public DbSet<StudentAdmission> StudentAdmissions { get; set; }
         public DbSet<StudentMaster> StudentMasters { get; set; }
+
+        // Admission Masters
         public DbSet<AcademicYear> AcademicYears { get; set; }
         public DbSet<ClassMaster> ClassMasters { get; set; }
         public DbSet<SectionMaster> SectionMasters { get; set; }
-        public DbSet<AdmissionDocument> AdmissionDocuments { get; set; }
+        
+        // Common Lookups
+        public DbSet<MasterCategory> MasterCategories { get; set; }
+        public DbSet<CasteCategory> CasteCategories { get; set; }
+        public DbSet<MasterCaste> MasterCastes { get; set; }
+        public DbSet<MasterReligion> MasterReligions { get; set; }
+        public DbSet<MasterDocument> MasterDocuments { get; set; }
+        public DbSet<MasterReference> MasterReferences { get; set; }
+        public DbSet<MasterSource> MasterSources { get; set; }
+
+        public DbSet<ClassCategoryMapping> ClassCategoryMappings { get; set; }
+        public DbSet<ReligionCasteCategoryMapping> ReligionCasteCategoryMappings { get; set; }
+        public DbSet<ClassWorkingDays> ClassWorkingDays { get; set; }
+        public DbSet<StudentAcademicHistory> StudentAcademicHistories { get; set; }
+
+        // Phase 7: Class Teacher & Attendance Privileges
+        public DbSet<StaffMaster> StaffMasters { get; set; }
+        public DbSet<SubjectMaster> SubjectMasters { get; set; }
+        public DbSet<ClassTeacherMapping> ClassTeacherMappings { get; set; }
+        public DbSet<SubjectTeacherMapping> SubjectTeacherMappings { get; set; }
+
+        // Phase 8: Core Admission
+        public DbSet<StudentDocument> StudentDocuments { get; set; }
+        public DbSet<FeeConcession> FeeConcessions { get; set; }
+        
+        // Phase 9: Access
+        // (Removed duplicate)
+
+        // Phase 10: TC Management
+        public DbSet<StudentTransferCertificate> StudentTransferCertificates { get; set; }
+
+
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -58,10 +93,21 @@ namespace SchoolERP.Infrastructure.Data
                 .HasForeignKey(s => s.SchoolId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Entity<StudentMaster>()
-                .HasOne(s => s.Admission)
-                .WithOne() // Assuming One-to-One: One Admission -> One Master
-                .HasForeignKey<StudentMaster>(s => s.AdmissionId)
+
+
+
+            // Class-Section Relationship
+            builder.Entity<SectionMaster>()
+                 .HasOne(s => s.Class)
+                 .WithMany(c => c.Sections)
+                 .HasForeignKey(s => s.ClassId)
+                 .OnDelete(DeleteBehavior.Restrict);
+
+            // MasterCaste-Category Relationship
+            builder.Entity<MasterCaste>()
+                .HasOne(c => c.Category)
+                .WithMany()
+                .HasForeignKey(c => c.CategoryId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // StudentLogin Configuration
@@ -93,6 +139,135 @@ namespace SchoolERP.Infrastructure.Data
                     .HasForeignKey(d => d.UserId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
+
+            // Dependent Masters Configurations
+            builder.Entity<ClassCategoryMapping>()
+                .HasOne(x => x.Section)
+                .WithMany()
+                .HasForeignKey(x => x.SectionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<ClassWorkingDays>()
+                .HasOne(x => x.Section)
+                .WithMany()
+                .HasForeignKey(x => x.SectionId)
+                .OnDelete(DeleteBehavior.Restrict); // Prevent cycles with Class/AcademicYear
+
+            // Student Academic History
+            builder.Entity<StudentAcademicHistory>()
+                .HasOne(x => x.Student)
+                .WithMany()
+                .HasForeignKey(x => x.StudentId)
+                .OnDelete(DeleteBehavior.Cascade); // If student is deleted, history goes too (rare)
+
+            builder.Entity<StudentAcademicHistory>()
+                .HasOne(x => x.AcademicYear)
+                .WithMany()
+                .HasForeignKey(x => x.AcademicYearId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<StudentAcademicHistory>()
+                .HasOne(x => x.Class)
+                .WithMany()
+                .HasForeignKey(x => x.ClassId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<StudentAcademicHistory>()
+                .HasOne(x => x.Section)
+                .WithMany()
+                .HasForeignKey(x => x.SectionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
+            // Class Teacher Mapping (Unique per Section+Year)
+            builder.Entity<ClassTeacherMapping>()
+                .HasIndex(x => new { x.AcademicYearId, x.ClassId, x.SectionId }).IsUnique();
+
+            builder.Entity<ClassTeacherMapping>()
+                .HasOne(x => x.Staff)
+                .WithMany()
+                .HasForeignKey(x => x.StaffId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<ClassTeacherMapping>()
+                .HasOne(x => x.Section)
+                .WithMany()
+                .HasForeignKey(x => x.SectionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Subject Teacher Mapping
+             builder.Entity<SubjectTeacherMapping>()
+                .HasOne(x => x.Staff)
+                .WithMany()
+                .HasForeignKey(x => x.StaffId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<SubjectTeacherMapping>()
+                .HasOne(x => x.Section)
+                .WithMany()
+                .HasForeignKey(x => x.SectionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<SubjectTeacherMapping>()
+                .HasOne(x => x.Subject)
+                .WithMany()
+                .HasForeignKey(x => x.SubjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Phase 8: Student Admission Relationships
+            // Prevent cycles for lookup tables
+            builder.Entity<StudentMaster>()
+                .HasOne(s => s.Religion)
+                .WithMany()
+                .HasForeignKey(s => s.ReligionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<StudentMaster>()
+                .HasOne(s => s.CasteCategory)
+                .WithMany()
+                .HasForeignKey(s => s.CasteCategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<StudentMaster>()
+                .HasOne(s => s.Caste)
+                .WithMany()
+                .HasForeignKey(s => s.CasteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<StudentMaster>()
+                .HasOne(s => s.StudentCategory)
+                .WithMany()
+                .HasForeignKey(s => s.StudentCategoryId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<StudentMaster>()
+                .HasOne(s => s.FeeConcession)
+                .WithMany()
+                .HasForeignKey(s => s.FeeConcessionId)
+                .OnDelete(DeleteBehavior.SetNull); // Allow null if concession removed? Or restrict. SetNull seems safer for non-critical link.
+
+             builder.Entity<StudentDocument>()
+                .HasOne(d => d.DocumentType)
+                .WithMany()
+                .HasForeignKey(d => d.DocumentTypeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Phase 10: TC Configuration
+            builder.Entity<StudentTransferCertificate>()
+                .HasIndex(t => t.TCNumber).IsUnique();
+
+            builder.Entity<StudentTransferCertificate>()
+                .HasOne(t => t.Student)
+                .WithMany()
+                .HasForeignKey(t => t.StudentId)
+                .OnDelete(DeleteBehavior.Restrict); // Keep TC even if student deleted? Or Cascade? Restrict is safer.
+
+            // FeeConcession Configuration
+            builder.Entity<FeeConcession>()
+                .Property(p => p.Percentage)
+                .HasColumnType("decimal(18,2)");
+
+
         }
     }
 }

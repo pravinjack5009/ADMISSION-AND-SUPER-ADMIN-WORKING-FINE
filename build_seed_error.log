@@ -1,0 +1,20 @@
+Microsoft (R) Build Engine version 16.11.3+5d7fe36cf for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SchoolERP.Core -> d:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.dll
+  SchoolERP.Infrastructure -> d:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Infrastructure.dll
+d:\ERP SOFTWARE\src\SchoolERP.API\Startup.cs(13,7): warning CS0105: The using directive for 'Microsoft.Extensions.Logging' appeared previously in this namespace [d:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SeedController.cs(193,21): error CS0136: A local or parameter named 'school' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter [d:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.API\Controllers\MastersController.cs(266,42): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [d:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+
+Build FAILED.
+
+d:\ERP SOFTWARE\src\SchoolERP.API\Startup.cs(13,7): warning CS0105: The using directive for 'Microsoft.Extensions.Logging' appeared previously in this namespace [d:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.API\Controllers\MastersController.cs(266,42): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [d:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.API\Controllers\SeedController.cs(193,21): error CS0136: A local or parameter named 'school' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter [d:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+    2 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:03.93

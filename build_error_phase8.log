@@ -1,0 +1,20 @@
+Microsoft (R) Build Engine version 16.11.3+5d7fe36cf for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\FeeConcession.cs(10,21): warning CS0108: 'FeeConcession.IsActive' hides inherited member 'BaseEntity.IsActive'. Use the new keyword if hiding was intended. [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StaffMaster.cs(20,21): warning CS0108: 'StaffMaster.IsActive' hides inherited member 'BaseEntity.IsActive'. Use the new keyword if hiding was intended. [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(82,16): error CS0246: The type or namespace name 'ICollection<>' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\SubjectMaster.cs(15,21): warning CS0108: 'SubjectMaster.IsActive' hides inherited member 'BaseEntity.IsActive'. Use the new keyword if hiding was intended. [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+
+Build FAILED.
+
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\FeeConcession.cs(10,21): warning CS0108: 'FeeConcession.IsActive' hides inherited member 'BaseEntity.IsActive'. Use the new keyword if hiding was intended. [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StaffMaster.cs(20,21): warning CS0108: 'StaffMaster.IsActive' hides inherited member 'BaseEntity.IsActive'. Use the new keyword if hiding was intended. [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\SubjectMaster.cs(15,21): warning CS0108: 'SubjectMaster.IsActive' hides inherited member 'BaseEntity.IsActive'. Use the new keyword if hiding was intended. [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+d:\ERP SOFTWARE\src\SchoolERP.Core\Entities\StudentMaster.cs(82,16): error CS0246: The type or namespace name 'ICollection<>' could not be found (are you missing a using directive or an assembly reference?) [d:\ERP SOFTWARE\src\SchoolERP.Core\SchoolERP.Core.csproj]
+    3 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:04.39

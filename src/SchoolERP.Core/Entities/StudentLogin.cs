@@ -1,11 +1,19 @@
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace SchoolERP.Core.Entities
 {
-    public class StudentLogin
+    public class StudentLogin : BaseEntity
     {
-        public int Id { get; set; }
-        public string UserId { get; set; }
-        public int StudentId { get; set; } // Foreign Key to actual Student Table (to be created later)
+        public Guid StudentId { get; set; }
+        [ForeignKey("StudentId")]
+        public StudentMaster Student { get; set; }
 
-        public virtual ApplicationUser User { get; set; }
+        public string UserId { get; set; } // AspNetUsers Id
+        [ForeignKey("UserId")]
+        public ApplicationUser User { get; set; }
+
+        public Guid SchoolId { get; set; }
     }
 }
