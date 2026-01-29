@@ -1,0 +1,20 @@
+
+> school-erp-ui@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/ui/select.tsx:7:20
+Type error: Cannot find module '@/lib/utils' or its corresponding type declarations.
+
+   5 | import { Check, ChevronDown, ChevronUp } from "lucide-react"
+   6 |
+>  7 | import { cn } from "@/lib/utils"
+     |                    ^
+   8 |
+   9 | const Select = SelectPrimitive.Root
+  10 |
+Next.js build worker exited with code: 1 and signal: null

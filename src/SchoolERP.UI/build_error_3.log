@@ -1,0 +1,20 @@
+
+> school-erp-ui@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Running TypeScript ...
+Failed to compile.
+
+./src/pages/school-admin/reports/index.tsx:5:29
+Type error: Cannot find module 'react-router-dom' or its corresponding type declarations.
+
+  3 | import { Button } from "@/components/ui/button";
+  4 | import { FileText, Award, Calendar, Users, BarChart } from "lucide-react";
+> 5 | import { useNavigate } from 'react-router-dom';
+    |                             ^
+  6 |
+  7 | const ReportCategory = ({ title, icon: Icon, reports }: any) => {
+  8 |     const navigate = useNavigate();
+Next.js build worker exited with code: 1 and signal: null

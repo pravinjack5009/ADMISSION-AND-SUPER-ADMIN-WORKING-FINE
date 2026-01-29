@@ -1,0 +1,47 @@
+
+> school-erp-ui@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Running TypeScript ...
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 3.8s
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/24) ...
+  Generating static pages using 7 workers (6/24) 
+  Generating static pages using 7 workers (12/24) 
+  Generating static pages using 7 workers (18/24) 
+Γ£ô Generating static pages using 7 workers (24/24) in 254.1ms
+  Finalizing page optimization ...
+
+Route (pages)
+Γöî Γùï /
+Γö£   /_app
+Γö£ Γùï /404
+Γö£ ╞Æ /api/hello
+Γö£ Γùï /audit
+Γö£ Γùï /dashboard
+Γö£ Γùï /login
+Γö£ Γùï /school-admin/academics/configuration
+Γö£ Γùï /school-admin/admission/new
+Γö£ Γùï /school-admin/admission/section-allotment
+Γö£ Γùï /school-admin/dashboard
+Γö£ Γùï /school-admin/masters
+Γö£ Γùï /school-admin/reports
+Γö£ Γùï /school-admin/reports/AdmissionRegisterReport
+Γö£ Γùï /school-admin/reports/BonafideCertificateReport
+Γö£ Γùï /school-admin/reports/ClassTeacherReport
+Γö£ Γùï /school-admin/reports/DailyAttendanceReport
+Γö£ Γùï /school-admin/search
+Γö£ Γùï /school-admin/students
+Γö£ Γùï /school-admin/students/[id]
+Γö£ Γùï /school-admin/students/access
+Γö£ Γùï /school-admin/students/tc
+Γö£ Γùï /schools
+Γö£ Γùï /schools/new
+Γöö Γùï /student/dashboard
+
+Γùï  (Static)   prerendered as static content
+╞Æ  (Dynamic)  server-rendered on demand
+

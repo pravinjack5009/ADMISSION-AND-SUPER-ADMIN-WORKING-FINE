@@ -29,6 +29,7 @@ export default function Sidebar({ userRole, schoolName, enabledModules = [] }: {
                 { name: 'New Admission', href: '/school-admin/admission/new', icon: UserPlus },
                 { name: 'Student Search', href: '/school-admin/search', icon: Users },
                 { name: 'Section Allotment', href: '/school-admin/admission/section-allotment', icon: Users },
+                { name: 'Admission Reports', href: '/school-admin/reports', icon: FileText, roles: ['Admin', 'SchoolAdmin'] },
                 // Configuration Links (Deep linking to tabs)
                 { name: 'Academic Years', href: '/school-admin/masters?tab=academic', icon: Calendar },
                 { name: 'Classes & Sections', href: '/school-admin/masters?tab=classes', icon: BookOpen },
@@ -64,6 +65,7 @@ export default function Sidebar({ userRole, schoolName, enabledModules = [] }: {
                 { name: 'Subject Teachers', href: '/school-admin/academics/configuration?tab=subject-teacher', icon: Briefcase },
             ]
         },
+
 
         { name: 'Staff', icon: Users, href: '/school-admin/staff', roles: ['Admin', 'SchoolAdmin'], module: 'Human Resource' }, // Keep existing Staff if any, or maybe deprecate? Let's keep for now.
 
