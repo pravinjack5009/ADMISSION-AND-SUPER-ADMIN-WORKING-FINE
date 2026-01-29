@@ -57,7 +57,8 @@ namespace SchoolERP.Infrastructure.Data
         public DbSet<StudentTransferCertificate> StudentTransferCertificates { get; set; }
 
 
-
+        // Phase 11: Attendance
+        public DbSet<StudentAttendance> StudentAttendances { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -252,7 +253,7 @@ namespace SchoolERP.Infrastructure.Data
                 .HasForeignKey(d => d.DocumentTypeId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Phase 10: TC Configuration
+            // Phase 10: TC Management
             builder.Entity<StudentTransferCertificate>()
                 .HasIndex(t => t.TCNumber).IsUnique();
 
@@ -260,7 +261,37 @@ namespace SchoolERP.Infrastructure.Data
                 .HasOne(t => t.Student)
                 .WithMany()
                 .HasForeignKey(t => t.StudentId)
-                .OnDelete(DeleteBehavior.Restrict); // Keep TC even if student deleted? Or Cascade? Restrict is safer.
+                .OnDelete(DeleteBehavior.Restrict); 
+
+            // Phase 11: StudentAttendance Configuration
+            builder.Entity<StudentAttendance>()
+                .HasOne(a => a.Student)
+                .WithMany()
+                .HasForeignKey(a => a.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<StudentAttendance>()
+                .HasOne(a => a.Class)
+                .WithMany()
+                .HasForeignKey(a => a.ClassId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<StudentAttendance>()
+                .HasOne(a => a.Section)
+                .WithMany()
+                .HasForeignKey(a => a.SectionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+             builder.Entity<StudentAttendance>()
+                .HasOne(a => a.AcademicYear)
+                .WithMany()
+                .HasForeignKey(a => a.AcademicYearId)
+                .OnDelete(DeleteBehavior.Restrict);
+             
+             // Index for fast reporting
+             builder.Entity<StudentAttendance>()
+                 .HasIndex(a => new { a.SchoolId, a.AcademicYearId, a.ClassId, a.SectionId, a.AttendanceDate });
+
 
             // FeeConcession Configuration
             builder.Entity<FeeConcession>()

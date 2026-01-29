@@ -1,0 +1,18 @@
+
+> school-erp-ui@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Running TypeScript ...
+Failed to compile.
+
+./src/services/reportService.ts:1:17
+Type error: Cannot find module './api' or its corresponding type declarations.
+
+> 1 | import api from './api';
+    |                 ^
+  2 |
+  3 | const BASE_URL = '/reports';
+  4 |
+Next.js build worker exited with code: 1 and signal: null

@@ -1,0 +1,20 @@
+
+> school-erp-ui@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Running TypeScript ...
+Failed to compile.
+
+./src/components/reports/ReportFilter.tsx:6:79
+Type error: Cannot find module '@/components/ui/select' or its corresponding type declarations.
+
+  4 | import { Button } from "@/components/ui/button";
+  5 | import { Input } from "@/components/ui/input";
+> 6 | import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+    |                                                                               ^
+  7 | // Assuming you have services/hooks for fetching masters
+  8 | // import { useAcademicYears, useClasses, useSections } from "@/hooks/useMasters"; 
+  9 | // Mocking for now to ensure structure. Replace with actual API calls.
+Next.js build worker exited with code: 1 and signal: null

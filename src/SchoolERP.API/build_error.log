@@ -1,0 +1,28 @@
+Microsoft (R) Build Engine version 16.11.3+5d7fe36cf for .NET
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  SchoolERP.Core -> D:\ERP SOFTWARE\src\SchoolERP.Core\bin\Debug\net5.0\SchoolERP.Core.dll
+  SchoolERP.Infrastructure -> D:\ERP SOFTWARE\src\SchoolERP.Infrastructure\bin\Debug\net5.0\SchoolERP.Infrastructure.dll
+D:\ERP SOFTWARE\src\SchoolERP.API\Startup.cs(13,7): warning CS0105: The using directive for 'Microsoft.Extensions.Logging' appeared previously in this namespace [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(89,56): error CS1061: 'AcademicYear' does not contain a definition for 'AcademicYearName' and no accessible extension method 'AcademicYearName' accepting a first argument of type 'AcademicYear' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(168,44): error CS1061: 'StaffMaster' does not contain a definition for 'FirstName' and no accessible extension method 'FirstName' accepting a first argument of type 'StaffMaster' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(168,71): error CS1061: 'StaffMaster' does not contain a definition for 'LastName' and no accessible extension method 'LastName' accepting a first argument of type 'StaffMaster' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(188,29): error CS0019: Operator '==' cannot be applied to operands of type 'Guid' and 'int?' [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(194,17): error CS0815: Cannot assign method group to an implicitly-typed variable [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\MastersController.cs(314,42): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+
+Build FAILED.
+
+D:\ERP SOFTWARE\src\SchoolERP.API\Startup.cs(13,7): warning CS0105: The using directive for 'Microsoft.Extensions.Logging' appeared previously in this namespace [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\MastersController.cs(314,42): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(89,56): error CS1061: 'AcademicYear' does not contain a definition for 'AcademicYearName' and no accessible extension method 'AcademicYearName' accepting a first argument of type 'AcademicYear' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(168,44): error CS1061: 'StaffMaster' does not contain a definition for 'FirstName' and no accessible extension method 'FirstName' accepting a first argument of type 'StaffMaster' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(168,71): error CS1061: 'StaffMaster' does not contain a definition for 'LastName' and no accessible extension method 'LastName' accepting a first argument of type 'StaffMaster' could be found (are you missing a using directive or an assembly reference?) [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(188,29): error CS0019: Operator '==' cannot be applied to operands of type 'Guid' and 'int?' [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+D:\ERP SOFTWARE\src\SchoolERP.API\Controllers\ReportsController.cs(194,17): error CS0815: Cannot assign method group to an implicitly-typed variable [D:\ERP SOFTWARE\src\SchoolERP.API\SchoolERP.API.csproj]
+    2 Warning(s)
+    5 Error(s)
+
+Time Elapsed 00:00:01.44

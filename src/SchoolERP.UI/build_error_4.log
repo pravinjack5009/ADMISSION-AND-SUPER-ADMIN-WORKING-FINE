@@ -1,0 +1,20 @@
+
+> school-erp-ui@0.1.0 build
+> next build
+
+Γû▓ Next.js 16.1.4 (Turbopack)
+
+  Running TypeScript ...
+Failed to compile.
+
+.next/types/validator.ts:163:39
+Type error: File 'D:/ERP SOFTWARE/src/SchoolERP.UI/src/pages/school-admin/reports/index.tsx' is not a module.
+
+  161 | {
+  162 |   type __IsExpected<Specific extends PagesPageConfig> = Specific
+> 163 |   const handler = {} as typeof import("../../src/pages/school-admin/reports/index.js")
+      |                                       ^
+  164 |   type __Check = __IsExpected<typeof handler>
+  165 |   // @ts-ignore
+  166 |   type __Unused = __Check
+Next.js build worker exited with code: 1 and signal: null
