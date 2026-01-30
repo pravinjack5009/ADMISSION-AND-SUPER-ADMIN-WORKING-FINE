@@ -67,7 +67,17 @@ export default function Sidebar({ userRole, schoolName, enabledModules = [] }: {
         },
 
 
-        { name: 'Staff', icon: Users, href: '/school-admin/staff', roles: ['Admin', 'SchoolAdmin'], module: 'Human Resource' }, // Keep existing Staff if any, or maybe deprecate? Let's keep for now.
+        {
+            name: 'Human Resource',
+            icon: Users,
+            href: '#',
+            roles: ['Admin', 'SchoolAdmin'],
+            // module: 'Human Resource', // Temporarily disabled to ensure visibility until DB modules are updated
+            subItems: [
+                { name: 'HR Masters', href: '/school-admin/hrms/masters', icon: Settings },
+                { name: 'Staff Directory', href: '/school-admin/staff', icon: Users },
+            ]
+        },
 
         { name: 'Finance', icon: PieChart, href: '/school-admin/finance', roles: ['Admin', 'SchoolAdmin'], module: 'Finance' },
 

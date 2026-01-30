@@ -42,6 +42,14 @@ namespace SchoolERP.API.Controllers
                 _context.Schools.Add(school);
                 await _context.SaveChangesAsync();
             }
+            else
+            {
+                if (!school.IsActive)
+                {
+                    school.IsActive = true;
+                    await _context.SaveChangesAsync();
+                }
+            }
 
             // 2. Ensure Academic Year
             var year = await _context.AcademicYears.FirstOrDefaultAsync(y => y.IsActive);

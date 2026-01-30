@@ -91,4 +91,34 @@ export const reportService = {
         const response = await api.post(`${BASE_URL}/month-end`, filters);
         return response.data;
     },
+
+    // 16. Student Strength
+    getStudentStrength: async (filters: ReportFilterRequest) => {
+        const response = await api.post(`${BASE_URL}/student-strength`, filters);
+        return response.data;
+    },
+
+    // 17. Student Detailed
+    getStudentDetailed: async (filters: ReportFilterRequest) => {
+        const response = await api.post(`${BASE_URL}/student-detailed`, filters);
+        return response.data;
+    },
+
+    // 18. TC Issued
+    getTCIssuedReport: async (filters: ReportFilterRequest) => {
+        const response = await api.post(`${BASE_URL}/tc-issued`, filters);
+        return response.data;
+    },
+
+    // 19. Bonafide Issued
+    getBonafideIssuedReport: async (filters: ReportFilterRequest) => {
+        const response = await api.post(`${BASE_URL}/bonafide-issued`, filters);
+        return response.data;
+    },
+
+    // 20. Conduct Issued
+    getConductIssuedReport: async (filters: ReportFilterRequest) => {
+        const response = await api.post(`${BASE_URL}/conduct-issued`, filters);
+        return response.data;
+    },
 };

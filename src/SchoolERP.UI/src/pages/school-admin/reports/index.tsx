@@ -36,17 +36,19 @@ const ReportCategory = ({ title, icon: Icon, reports }: any) => {
 const ReportsDashboard = () => {
     const admissionReports = [
         { name: "Admission Register", desc: "List of all admitted students", path: "/school-admin/reports/AdmissionRegisterReport" },
+        { name: "Student Strength", desc: "Total strength (Boys/Girls/Total)", path: "/school-admin/reports/student-strength" },
+        { name: "Student Detailed", desc: "Detailed student list with filters", path: "/school-admin/reports/student-detailed" },
         { name: "Admission Cancel Report", desc: "List of cancelled/rejected applications", path: "/school-admin/reports/admission-cancelled" },
-        { name: "Class-wise Details", desc: "Gender-wise student count per class", path: "/school-admin/reports/class-wise-details" },
-        { name: "Total Strength", desc: "Overall school strength summary", path: "/school-admin/reports/total-strength" },
         { name: "Student Birthday", desc: "Upcoming birthdays", path: "/school-admin/reports/student-birthdays" },
     ];
 
     const certificateReports = [
         { name: "Bonafide Certificate", desc: "Generate Bonafide for student", path: "/school-admin/reports/BonafideCertificateReport" },
+        { name: "Bonafide Issued", desc: "List of issued Bonafide certificates", path: "/school-admin/reports/bonafide-issued" },
+        { name: "Conduct Issued", desc: "List of issued Conduct certificates", path: "/school-admin/reports/conduct-issued" },
+        { name: "TC Report", desc: "List of Issued Transfer Certificates", path: "/school-admin/reports/tc-report" },
         { name: "Student Data Certificate", desc: "Student profile summary", path: "/school-admin/reports/student-data-certificate" },
         { name: "Study Certificate", desc: "Proof of study", path: "/school-admin/reports/study-certificate" },
-        { name: "TC Report", desc: "List of Issued Transfer Certificates", path: "/school-admin/reports/tc-report" },
     ];
 
     const attendanceReports = [
