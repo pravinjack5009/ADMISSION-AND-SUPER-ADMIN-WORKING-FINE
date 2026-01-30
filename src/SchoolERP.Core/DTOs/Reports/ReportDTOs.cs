@@ -13,6 +13,12 @@ namespace SchoolERP.Core.DTOs.Reports
         public DateTime? ToDate { get; set; }
         public int? Month { get; set; } // 1-12
         public int? Year { get; set; }  // Calendar Year
+        
+        // Added for new reports
+        public string Gender { get; set; }
+        public string Status { get; set; } // Applied, Approved, Cancelled
+        public string SearchTerm { get; set; }
+        public int? Day { get; set; }
     }
 
     // 1. Admission Register
@@ -51,13 +57,14 @@ namespace SchoolERP.Core.DTOs.Reports
     // 5. TC Report
     public class TCReportDto
     {
-        public string TCNumber { get; set; }
-        public string AdmissionNo { get; set; }
+        public Guid StudentId { get; set; }
         public string StudentName { get; set; }
-        public string ClassLeft { get; set; }
-        public string Reason { get; set; }
-        public DateTime DateOfLeaving { get; set; }
-        public bool DuesCleared { get; set; }
+        public string AdmissionNo { get; set; }
+        public string ClassName { get; set; }
+        public string SectionName { get; set; }
+        public string TCNumber { get; set; }
+        public DateTime IssueDate { get; set; }
+        public string ReasonForLeaving { get; set; }
     }
 
     // 6. Class Wise Details
@@ -134,5 +141,54 @@ namespace SchoolERP.Core.DTOs.Reports
         public string Metric { get; set; } // e.g. "New Admissions", "TC Issued", "Fees Collected"
         public int Count { get; set; }
         public decimal Value { get; set; } // For Fees
+    }
+    public class StudentStrengthDto
+    {
+        public int AcademicYearId { get; set; }
+        public string AcademicYear { get; set; }
+        public int ClassId { get; set; }
+        public string ClassName { get; set; }
+        public int? SectionId { get; set; }
+        public string SectionName { get; set; }
+        public int BoysCount { get; set; }
+        public int GirlsCount { get; set; }
+        public int TotalStudents { get; set; }
+    }
+
+    public class StudentDetailedReportDto
+    {
+        public Guid StudentId { get; set; }
+        public string AdmissionNo { get; set; }
+        public string StudentName { get; set; }
+        public string Gender { get; set; }
+        public DateTime DOB { get; set; }
+        public string ClassName { get; set; }
+        public string SectionName { get; set; }
+        public string ParentName { get; set; } // Father or Guardian
+        public string Mobile { get; set; }
+        public string AdmissionStatus { get; set; }
+    }
+
+    public class BonafideReportDto
+    {
+        public Guid BonafideCertificateId { get; set; }
+        public string StudentName { get; set; }
+        public string AdmissionNo { get; set; }
+        public string ClassName { get; set; }
+        public string SectionName { get; set; }
+        public string CertificateNo { get; set; }
+        public DateTime IssueDate { get; set; }
+        public string Purpose { get; set; }
+    }
+
+    public class ConductReportDto
+    {
+        public Guid ConductCertificateId { get; set; }
+        public string StudentName { get; set; }
+        public string AdmissionNo { get; set; }
+        public string ClassName { get; set; }
+        public string SectionName { get; set; }
+        public string ConductGrade { get; set; }
+        public DateTime IssueDate { get; set; }
     }
 }

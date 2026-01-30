@@ -4,9 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-// Assuming you have services/hooks for fetching masters
-// import { useAcademicYears, useClasses, useSections } from "@/hooks/useMasters"; 
-// Mocking for now to ensure structure. Replace with actual API calls.
+import { academicService } from "@/services/academicService";
 
 interface FilterProps {
     onFilter: (filters: any) => void;
@@ -34,10 +32,46 @@ export const ReportFilter: React.FC<FilterProps> = ({
         year: new Date().getFullYear().toString()
     });
 
-    // Mock Data (Replace with API data)
-    const academicYears = [{ id: 1, name: '2025-2026' }];
-    const classes = [{ id: 1, name: 'Class 1' }, { id: 2, name: 'Class 2' }];
-    const sections = [{ id: 1, name: 'A' }, { id: 2, name: 'B' }];
+    const [academicYears, setAcademicYears] = useState<any[]>([]);
+    const [classes, setClasses] = useState<any[]>([]);
+    const [sections, setSections] = useState<any[]>([]);
+    const [loading, setLoading] = useState(false);
+
+    useEffect(() => {
+        loadMasters();
+    }, []);
+
+    const loadMasters = async () => {
+        try {
+            setLoading(true);
+            const [yearsRes, classesRes] = await Promise.all([
+                academicService.getAcademicYears(),
+                academicService.getClasses()
+            ]);
+            setAcademicYears(yearsRes.data);
+            setClasses(classesRes.data);
+
+            // Set default academic year if active
+            const activeYear = yearsRes.data.find((y: any) => y.isActive);
+            if (activeYear) {
+                setFilters(prev => ({ ...prev, academicYearId: activeYear.id.toString() }));
+            }
+        } catch (error) {
+            console.error("Failed to load masters", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleClassChange = (classId: string) => {
+        const selectedClass = classes.find(c => c.id.toString() === classId);
+        if (selectedClass) {
+            setSections(selectedClass.sections || []);
+        } else {
+            setSections([]);
+        }
+        setFilters(prev => ({ ...prev, classId, sectionId: '' }));
+    };
 
     const handleChange = (key: string, value: any) => {
         setFilters(prev => ({ ...prev, [key]: value }));
@@ -69,8 +103,8 @@ export const ReportFilter: React.FC<FilterProps> = ({
                                 <SelectValue placeholder="Select Year" />
                             </SelectTrigger>
                             <SelectContent>
-                                {academicYears.map(y => (
-                                    <SelectItem key={y.id} value={y.id.toString()}>{y.name}</SelectItem>
+                                {academicYears.map((y: any) => (
+                                    <SelectItem key={y.id} value={y.id.toString()}>{y.yearName}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -78,13 +112,13 @@ export const ReportFilter: React.FC<FilterProps> = ({
 
                     <div className="space-y-2">
                         <Label>Class</Label>
-                        <Select onValueChange={(v) => handleChange('classId', v)}>
+                        <Select onValueChange={handleClassChange} value={filters.classId}>
                             <SelectTrigger>
                                 <SelectValue placeholder="Select Class" />
                             </SelectTrigger>
                             <SelectContent>
-                                {classes.map(c => (
-                                    <SelectItem key={c.id} value={c.id.toString()}>{c.name}</SelectItem>
+                                {classes.map((c: any) => (
+                                    <SelectItem key={c.id} value={c.id.toString()}>{c.className}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>
@@ -92,13 +126,13 @@ export const ReportFilter: React.FC<FilterProps> = ({
 
                     <div className="space-y-2">
                         <Label>Section</Label>
-                        <Select onValueChange={(v) => handleChange('sectionId', v)}>
+                        <Select onValueChange={(v) => handleChange('sectionId', v)} value={filters.sectionId} disabled={!filters.classId}>
                             <SelectTrigger>
                                 <SelectValue placeholder="Select Section" />
                             </SelectTrigger>
                             <SelectContent>
-                                {sections.map(s => (
-                                    <SelectItem key={s.id} value={s.id.toString()}>{s.name}</SelectItem>
+                                {sections.map((s: any) => (
+                                    <SelectItem key={s.id} value={s.id.toString()}>{s.sectionName}</SelectItem>
                                 ))}
                             </SelectContent>
                         </Select>

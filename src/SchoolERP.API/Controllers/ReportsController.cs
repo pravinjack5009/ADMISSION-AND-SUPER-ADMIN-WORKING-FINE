@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace SchoolERP.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/reports")]
     [ApiController]
     // [Authorize(Roles = "SuperAdmin,SchoolAdmin")] // Uncomment when auth is fully verified for this flow
     public class ReportsController : ControllerBase
@@ -393,6 +393,182 @@ namespace SchoolERP.API.Controllers
             // 3. Fee Collection (Placeholder - assuming FeePayments entity exists or will exist)
             // var fees = _context.FeePayments.Where(...).Sum(f => f.Amount);
             // result.Add(new MonthEndReportDto { Metric = "Fees Collected", Value = fees });
+
+            return Ok(result);
+        }
+
+        // 16. Student Strength Report
+        [HttpPost("student-strength")]
+        public async Task<ActionResult<List<StudentStrengthDto>>> GetStudentStrengthReport([FromBody] ReportFilterRequest request)
+        {
+            var query = _context.StudentMasters
+                .Where(s => s.IsActive)
+                 .Include(s => s.Section) // Ensure Section is loaded
+                .AsNoTracking();
+
+            if (request.AcademicYearId.HasValue)
+                query = query.Where(s => s.AcademicYearId == request.AcademicYearId);
+
+            if (request.ClassId.HasValue)
+                query = query.Where(s => s.ClassId == request.ClassId);
+
+            if (request.SectionId.HasValue)
+                query = query.Where(s => s.SectionId == request.SectionId);
+            
+            // Status Filter (Admission Status)
+            if (!string.IsNullOrEmpty(request.Status))
+            {
+                 // Assuming 'Status' or 'IsActive' maps, but StudentMaster doesn't have "Status" field exposed clearly in previous view.
+                 // Using IsActive for now. If strictly "Applied/Approved", we might need to check another field if it exists.
+            }
+
+            var grouped = await query
+                .GroupBy(s => new { s.AcademicYearId, s.AcademicYearObj.YearName, s.ClassId, s.Class.ClassName, s.SectionId, s.Section.SectionName })
+                .Select(g => new StudentStrengthDto
+                {
+                    AcademicYearId = g.Key.AcademicYearId ?? 0,
+                    AcademicYear = g.Key.YearName,
+                    ClassId = g.Key.ClassId ?? 0,
+                    ClassName = g.Key.ClassName,
+                    SectionId = g.Key.SectionId ?? 0,
+                    SectionName = g.Key.SectionName,
+                    BoysCount = g.Count(s => s.Gender == "Male"),
+                    GirlsCount = g.Count(s => s.Gender == "Female"),
+                    TotalStudents = g.Count()
+                })
+                .ToListAsync();
+
+            return Ok(grouped);
+        }
+
+        // 17. Student Detailed Report
+        [HttpPost("student-detailed")]
+        public async Task<ActionResult<List<StudentDetailedReportDto>>> GetStudentDetailedReport([FromBody] ReportFilterRequest request)
+        {
+            var query = _context.StudentMasters
+                .Include(s => s.Class)
+                .Include(s => s.Section)
+                .AsNoTracking();
+
+             if (request.AcademicYearId.HasValue)
+                query = query.Where(s => s.AcademicYearId == request.AcademicYearId);
+            
+             if (request.ClassId.HasValue)
+                query = query.Where(s => s.ClassId == request.ClassId);
+
+             if (request.SectionId.HasValue)
+                query = query.Where(s => s.SectionId == request.SectionId);
+
+             if (!string.IsNullOrEmpty(request.Gender))
+                 query = query.Where(s => s.Gender == request.Gender);
+
+             if (!string.IsNullOrEmpty(request.SearchTerm)) // Search by Name or Admission No
+                query = query.Where(s => s.FirstName.Contains(request.SearchTerm) || s.LastName.Contains(request.SearchTerm) || s.AdmissionNo.Contains(request.SearchTerm));
+
+            var result = await query.Select(s => new StudentDetailedReportDto
+            {
+                StudentId = s.StudentId,
+                AdmissionNo = s.AdmissionNo,
+                StudentName = s.FirstName + " " + s.LastName,
+                Gender = s.Gender,
+                DOB = s.DateOfBirth,
+                ClassName = s.Class.ClassName,
+                SectionName = s.Section != null ? s.Section.SectionName : "",
+                ParentName = s.FatherName,
+                Mobile = s.Mobile,
+                AdmissionStatus = s.IsActive ? "Active" : "Inactive" // Placeholder
+            }).ToListAsync();
+
+            return Ok(result);
+        }
+
+        // 18. TC Issued Report
+        [HttpPost("tc-issued")]
+        public async Task<ActionResult<List<TCReportDto>>> GetTCIssuedReport([FromBody] ReportFilterRequest request)
+        {
+            var query = _context.StudentTransferCertificates
+                .Include(t => t.Student).ThenInclude(s => s.Class)
+                .Include(t => t.Student).ThenInclude(s => s.Section)
+                .AsNoTracking();
+
+            if (request.FromDate.HasValue && request.ToDate.HasValue)
+                query = query.Where(t => t.DateOfIssue >= request.FromDate.Value && t.DateOfIssue <= request.ToDate.Value);
+
+             if (request.ClassId.HasValue)
+                query = query.Where(t => t.Student.ClassId == request.ClassId);
+
+            var result = await query.Select(t => new TCReportDto
+            {
+                StudentId = t.StudentId,
+                StudentName = t.Student.FirstName + " " + t.Student.LastName,
+                AdmissionNo = t.Student.AdmissionNo,
+                ClassName = t.Student.Class.ClassName,
+                SectionName = t.Student.Section != null ? t.Student.Section.SectionName : "",
+                TCNumber = t.TCNumber,
+                IssueDate = t.DateOfIssue,
+                ReasonForLeaving = t.ReasonForLeaving
+            }).ToListAsync();
+
+            return Ok(result);
+        }
+
+        // 19. Bonafide Certificate Report
+        [HttpPost("bonafide-issued")]
+        public async Task<ActionResult<List<BonafideReportDto>>> GetBonafideIssuedReport([FromBody] ReportFilterRequest request)
+        {
+            var query = _context.BonafideCertificates
+                .Include(c => c.Student)
+                .Include(c => c.Class)
+                .Include(c => c.Section)
+                .AsNoTracking();
+
+            if (request.FromDate.HasValue && request.ToDate.HasValue)
+                query = query.Where(c => c.IssueDate >= request.FromDate.Value && c.IssueDate <= request.ToDate.Value);
+
+            if (request.ClassId.HasValue)
+                query = query.Where(c => c.ClassId == request.ClassId);
+
+            var result = await query.Select(c => new BonafideReportDto
+            {
+                BonafideCertificateId = c.BonafideCertificateId,
+                StudentName = c.Student.FirstName + " " + c.Student.LastName,
+                AdmissionNo = c.Student.AdmissionNo,
+                ClassName = c.Class.ClassName,
+                SectionName = c.Section != null ? c.Section.SectionName : "",
+                CertificateNo = c.CertificateNo,
+                IssueDate = c.IssueDate,
+                Purpose = c.Purpose
+            }).ToListAsync();
+
+            return Ok(result);
+        }
+
+         // 20. Conduct Certificate Report
+        [HttpPost("conduct-issued")]
+        public async Task<ActionResult<List<ConductReportDto>>> GetConductIssuedReport([FromBody] ReportFilterRequest request)
+        {
+            var query = _context.ConductCertificates
+                .Include(c => c.Student)
+                .Include(c => c.Class)
+                .Include(c => c.Section)
+                .AsNoTracking();
+
+            if (request.FromDate.HasValue && request.ToDate.HasValue)
+                query = query.Where(c => c.IssueDate >= request.FromDate.Value && c.IssueDate <= request.ToDate.Value);
+
+            if (request.ClassId.HasValue)
+                query = query.Where(c => c.ClassId == request.ClassId);
+
+            var result = await query.Select(c => new ConductReportDto
+            {
+                ConductCertificateId = c.ConductCertificateId,
+                StudentName = c.Student.FirstName + " " + c.Student.LastName,
+                AdmissionNo = c.Student.AdmissionNo,
+                ClassName = c.Class.ClassName,
+                SectionName = c.Section != null ? c.Section.SectionName : "",
+                ConductGrade = c.ConductGrade,
+                IssueDate = c.IssueDate
+            }).ToListAsync();
 
             return Ok(result);
         }

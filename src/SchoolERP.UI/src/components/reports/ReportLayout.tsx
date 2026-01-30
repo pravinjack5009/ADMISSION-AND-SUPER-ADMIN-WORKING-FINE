@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Download, Printer } from "lucide-react";
 
@@ -11,6 +11,12 @@ interface LayoutProps {
 
 export const ReportLayout: React.FC<LayoutProps> = ({ title, children, onExport, onPrint }) => {
 
+    const [currentDate, setCurrentDate] = useState<string>("");
+
+    useEffect(() => {
+        setCurrentDate(new Date().toLocaleDateString());
+    }, []);
+
     const handlePrint = () => {
         if (onPrint) onPrint();
         else window.print();
@@ -21,7 +27,7 @@ export const ReportLayout: React.FC<LayoutProps> = ({ title, children, onExport,
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-                    <p className="text-muted-foreground">Generated on {new Date().toLocaleDateString()}</p>
+                    <p className="text-muted-foreground">Generated on {currentDate}</p>
                 </div>
                 <div className="flex gap-2">
                     {onExport && (

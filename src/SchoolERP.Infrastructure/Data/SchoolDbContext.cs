@@ -53,8 +53,19 @@ namespace SchoolERP.Infrastructure.Data
         // Phase 9: Access
         // (Removed duplicate)
 
-        // Phase 10: TC Management
+        // Phase 10: TC & Certificate Management
         public DbSet<StudentTransferCertificate> StudentTransferCertificates { get; set; }
+        public DbSet<BonafideCertificate> BonafideCertificates { get; set; }
+        public DbSet<ConductCertificate> ConductCertificates { get; set; }
+
+        // Phase 4: HRMS Masters
+        public DbSet<MasterDepartment> MasterDepartments { get; set; }
+        public DbSet<MasterDesignation> MasterDesignations { get; set; }
+        public DbSet<HRMasterRole> HRMasterRoles { get; set; }
+        public DbSet<MasterGender> MasterGenders { get; set; }
+        public DbSet<MasterQualification> MasterQualifications { get; set; }
+        public DbSet<MasterEmploymentType> MasterEmploymentTypes { get; set; }
+        public DbSet<MasterLeaveType> MasterLeaveTypes { get; set; }
 
 
         // Phase 11: Attendance
